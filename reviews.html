@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>รีวิวลูกค้า | FangMart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1><img src="fangmart_logo.png" alt="โลโก้ FangMart" width="112" height="97" class="logo"></h1>
+    <h1>FangMart</h1>
+    <nav>
+      <a href="index.html">หน้าแรก</a>
+      <a href="history.html">ประวัติร้าน</a>
+      <a href="product.html">สินค้า</a>
+      <a href="reviews.html" class="active">รีวิวจากลูกค้า</a>
+      <a href="contact.html">ติดต่อร้าน</a>
+    </nav>
+  </header>
+
+  <section class="content">
+    <h2>เสียงจากลูกค้าของเรา 💖</h2>
+    <div class="rating-summary">
+  <h3>คะแนนรีวิวร้าน FangMart</h3>
+  <div class="stars big">⭐⭐⭐⭐⭐</div>
+  <p class="score">4.9 / 5.0 จาก 23 รีวิว</p>
+</div>
+<div style="text-align:center; margin:40px 0;">
+  <button class="review-btn" id="reviewBtn" onclick="toggleReview()">
+    ✍️ เขียนรีวิวของคุณ
+  </button>
+</div>
+<div class="review-form" id="reviewForm" style="display:none;">
+  <h3>📝 เขียนรีวิวของคุณ</h3>
+
+  <form id="reviewSubmit">
+    <label>ชื่อของคุณ</label><br>
+    <input type="text" id="name" placeholder="กรอกชื่อผู้รีวิว" required><br><br>
+
+    <label>ให้คะแนนร้าน</label><br>
+    <div class="star-rating">
+      <input type="radio" name="rating" id="star5" value="⭐⭐⭐⭐⭐" required><label for="star5">★</label>
+      <input type="radio" name="rating" id="star4" value="⭐⭐⭐⭐"><label for="star4">★</label>
+      <input type="radio" name="rating" id="star3" value="⭐⭐⭐"><label for="star3">★</label>
+      <input type="radio" name="rating" id="star2" value="⭐⭐"><label for="star2">★</label>
+      <input type="radio" name="rating" id="star1" value="⭐"><label for="star1">★</label>
+    </div><br><br>
+
+    <label>ความคิดเห็น</label><br>
+    <textarea id="comment" rows="4" placeholder="เขียนรีวิวของคุณที่นี่..." required></textarea><br><br>
+
+    <button type="submit">ส่งรีวิว</button>
+    <p id="thankyou" style="display:none; color:green; margin-top:10px;">
+      💖 ขอบคุณสำหรับรีวิวของคุณ!
+    </p>
+  </form>
+</div>
+<script>
+function toggleReview() {
+  const form = document.getElementById("reviewForm");
+  const btn = document.getElementById("reviewBtn");
+
+  if (form.style.display === "none") {
+    form.style.display = "block";
+    btn.textContent = "❌ ปิดฟอร์มรีวิว";
+  } else {
+    form.style.display = "none";
+    btn.textContent = "✍️ เขียนรีวิวของคุณ";
+  }
+}
+
+document.getElementById("reviewSubmit").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const comment = document.getElementById("comment").value;
+  const rating = document.querySelector('input[name="rating"]:checked').value;
+
+  const reviewHTML = `
+    <div class="review">
+      <p>“${comment}”</p>
+      <div class="stars">${rating}</div>
+      <span>- ${name}</span>
+    </div>
+  `;
+
+  document.querySelector(".content").insertAdjacentHTML("afterbegin", reviewHTML);
+
+  document.getElementById("thankyou").style.display = "block";
+  this.reset();
+});
+</script>
+
+   <div class="review">
+  <p>“สินค้าสวยตรงปก ส่งไวมากค่ะ”</p>
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+  <span>- คุณแพร</span>
+</div>
+
+<div class="review">
+  <p>“บริการดี แพ็คของแน่นหนา ราคาคุ้มค่า”</p>
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+  <span>- คุณโอม</span>
+</div>
+
+<div class="review">
+  <p>“ชอบโทนสีเว็บมาก มินิมอลสุด ๆ เลยค่ะ”</p>
+  <div class="stars">⭐⭐⭐⭐</div>
+  <span>- คุณแอน</span>
+</div>
+
+<div class="review">
+  <p>“ของคุณภาพดีเกินราคา แม่ค้าตอบไวมากครับ”</p>
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+  <span>- คุณบาส</span>
+</div>
+
+<div class="review">
+  <p>“จัดส่งเร็วทันใจ ห่ออย่างดี ประทับใจมากค่ะ”</p>
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+  <span>- คุณมิ้นท์</span>
+</div>
+
+<div class="review">
+  <p>“สั่งหลายรอบแล้ว ไม่เคยผิดหวังเลยค่ะ”</p>
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+  <span>- คุณฟ้า</span>
+</div>
+
+<div class="review">
+  <p>“สีสินค้าเหมือนในรูปเป๊ะ งานเนี๊ยบมากครับ”</p>
+  <div class="stars">⭐⭐⭐⭐</div>
+  <span>- คุณทศ</span>
+</div>
+
+<div class="review">
+  <p>“ราคาดี คุณภาพดี คุ้มมากค่ะ จะกลับมาซื้ออีกแน่นอน”</p>
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+  <span>- คุณเจน</span>
+</div>
+
+<div class="review">
+  <p>“แพ็กของดีกว่าร้านอื่นเยอะมาก ของถึงสภาพสมบูรณ์เลยครับ”</p>
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+  <span>- คุณบอย</span>
+</div>
+
+<div class="review">
+  <p>“เว็บใช้งานง่ายมากค่ะ หาของเร็ว สบายตา”</p>
+  <div class="stars">⭐⭐⭐⭐</div>
+  <span>- คุณกี้</span>
+</div>
+
+<div class="review">
+  <p>“คุณภาพงานละเอียด สวยมาก ทุกรายละเอียดคือดี!”</p>
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+  <span>- คุณมายด์</span>
+</div>
+
+<div class="review">
+  <p>“แม่ค้าใจดีมาก ๆ ช่วยเช็กสต๊อกให้ตลอด ประทับใจสุดครับ”</p>
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+  <span>- คุณเจ</span>
+</div>
+
+<div class="review">
+  <p>“ส่งไวจริงภายในวันเดียวถึงเลยค่ะ”</p>
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+  <span>- คุณออม</span>
+</div>
+
+<div class="review">
+  <p>“ได้ของครบตามจำนวน ไม่เคยผิดพลาดเลยครับ”</p>
+  <div class="stars">⭐⭐⭐⭐</div>
+  <span>- คุณเก่ง</span>
+</div>
+
+<div class="review">
+  <p>“รูปที่ลงตรงปกมาก ไม่จกตาเลยค่ะ ดีมาก!”</p>
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+  <span>- คุณพลอย</span>
+</div>
+
+<div class="review">
+  <p>“ตอบแชทไว ใส่ใจรายละเอียด สุดยอดบริการครับ”</p>
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+  <span>- คุณตี๋</span>
+</div>
+
+<div class="review">
+  <p>“ซื้อเป็นของขวัญให้เพื่อน เพื่อนชอบมากค่ะ”</p>
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+  <span>- คุณเมย์</span>
+</div>
+
+<div class="review">
+  <p>“คุณภาพดีเกินราคา ประทับใจจริง ๆ ครับ”</p>
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+  <span>- คุณนนท์</span>
+</div>
+
+<div class="review">
+  <p>“กลิ่น/สี/วัสดุคือดีมาก สมกับที่คนรีวิวเยอะค่ะ”</p>
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+  <span>- คุณแป้ง</span>
+</div>
+
+<div class="review">
+  <p>“แพ็กของมาดีมาก ทนแรงกระแทกได้ดีครับ”</p>
+  <div class="stars">⭐⭐⭐⭐</div>
+  <span>- คุณเป้</span>
+</div>
+
+<div class="review">
+  <p>“สั่งรอบที่สามแล้ว ไม่มีครั้งไหนผิดหวังเลยค่ะ”</p>
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+  <span>- คุณบิว</span>
+</div>
+
+<div class="review">
+  <p>“ของดี ราคาดี ร้านดี ครบมากครับ”</p>
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+  <span>- คุณตูน</span>
+</div>
+  </section>
+
+  <footer>
+    <p>By pimnisa</p>
+  </footer>
+</body>
+</html>

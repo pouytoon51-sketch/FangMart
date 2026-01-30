@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>สั่งซื้อสินค้า | FangMart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1><img src="fangmart_logo.png" alt="โลโก้ FangMart" width="112" height="97" class="logo"></h1>
+    <h1>FangMart</h1>
+    <nav>
+      <a href="index.html">หน้าแรก</a>
+      <a href="history.html">ประวัติร้าน</a>
+      <a href="product.html">สินค้า</a>
+      <a href="reviews.html">รีวิวจากลูกค้า</a>
+      <a href="contact.html">ติดต่อร้าน</a>
+    </nav>
+  </header>
+
+  <section class="order">
+    <h2>สั่งซื้อสินค้า</h2>
+
+    <div class="order-box">
+      <p><strong>สินค้า:</strong> <span id="productName"></span></p>
+      <p><strong>ราคา:</strong> <span id="productPrice"></span> บาท</p>
+    </div>
+
+    <h3>กรอกข้อมูลผู้สั่งซื้อ</h3>
+   <form id="orderForm">
+  <label>ชื่อ-นามสกุล:</label>
+  <input type="text" required>
+
+  <label>ที่อยู่จัดส่ง:</label>
+  <textarea required></textarea>
+
+  <label>เบอร์โทร:</label>
+  <input type="text" required>
+
+  <label>จำนวนสินค้า:</label>
+  <input type="number" value="1" min="1">
+
+  <button type="submit" class="buy-btn">ยืนยันการสั่งซื้อ</button>
+</form>
+
+<!-- ข้อความยืนยัน -->
+<p id="successMessage" style="display:none; color:green; font-weight:bold;">สั่งซื้อเสร็จแล้ว</p>
+
+<script>
+  const url = new URL(window.location.href);
+  document.getElementById("productName").innerText = url.searchParams.get("item");
+  document.getElementById("productPrice").innerText = url.searchParams.get("price");
+
+  const form = document.getElementById("orderForm");
+  const successMessage = document.getElementById("successMessage");
+
+  form.addEventListener("submit", function(event) {
+    event.preventDefault(); // ป้องกันการรีเฟรชหน้า
+    successMessage.style.display = "block"; // แสดงข้อความสั่งซื้อเสร็จแล้ว
+    form.reset(); // รีเซ็ตฟอร์มให้ว่าง
+  });
+</script>
+
+</body>
+</html>
